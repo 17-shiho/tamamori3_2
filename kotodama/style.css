@@ -27,3 +27,23 @@ h1 {
     font-size: 20px;
     margin-top: 15px;
 }
+
+.scene {
+    position: relative;
+    width: 100%;
+}
+
+#sceneImage {
+    display: block;
+    width: 100%;
+}
+
+#darkOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+}
