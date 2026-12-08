@@ -7,6 +7,7 @@
     <title>言霊 音声入力</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="kotodama/style.css">
 </head>
 
 <body>
@@ -41,11 +42,22 @@
 
     </div>
 
+    <div id="game">
+        <div class="scene">
+    <img id="sceneImage" src="kotodama/images/backgrounds/classroom.jpg">
+    <div id="darkOverlay"></div>
+</div>
+
+        <p id="message">教室から家に帰ろう。</p>
+    </div>
+
     <!-- Socket.IO -->
     <script src="http://localhost:3000/socket.io/socket.io.js"></script>
 
     <!-- 音声認識 -->
     <script src="js/speech.js"></script>
+
+    <script src="kotodama/script3.js"></script>
 
 </body>
 
