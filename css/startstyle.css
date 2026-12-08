@@ -54,15 +54,3 @@ body{
 
     transition: 0.3s;
 }
-#startBtn:hover{
-
-    transform: scale(1.05);
-
-    box-shadow:
-        0 0 10px #c59fff,
-        0 0 20px #9747ff,
-        0 0 40px #9747ff;
-
-    background:
-        rgba(80, 40, 150, 0.7);
-}
