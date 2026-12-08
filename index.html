@@ -1,16 +1,33 @@
-@{
-    ViewData["Title"] = "言霊";
-}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>言霊</title>
 
-<h1>言霊</h1>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-<button onclick="startVoice()"
-        class="btn btn-primary">
-    音声開始
+    <div class="container">
+        <h1>言霊</h1>
+
+        <button id="startBtn">
+            🎤 マイク開始
+        </button>
+
+        <button id="toggleBtn">
+    🔴 長期マイク開始
 </button>
 
-<p id="result">
-    ここに結果が表示されます
-</p>
+        <h2>認識結果</h2>
 
-<script src="~/js/speech.js"></script>
+        <div id="result">
+            ここに音声認識結果が表示されます
+        </div>
+    </div>
+
+    <script src="js/speech.js"></script>
+
+</body>
+</html>
