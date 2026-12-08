@@ -1,0 +1,68 @@
+/* startstyle.css */
+
+body{
+    margin: 0;
+    min-height: 100vh;
+
+    background-image: url("../kotodama/images/start.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#title-screen{
+    text-align: center;
+}
+
+#game-title{
+    color: white;
+}
+
+#startBtn{
+    cursor: pointer;
+}
+
+#game-title{
+    font-family: "Hachi Maru Pop", cursive;
+    font-size: 10rem;
+}
+
+/* ボタン */
+#startBtn{
+
+    width: 320px;
+    height: 70px;
+
+    font-size: 28px;
+
+    color: white;
+
+    border: 2px solid #c59fff;
+
+    border-radius: 40px;
+
+    background:
+        rgba(40, 20, 80, 0.5);
+
+    backdrop-filter: blur(5px);
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+#startBtn:hover{
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 10px #c59fff,
+        0 0 20px #9747ff,
+        0 0 40px #9747ff;
+
+    background:
+        rgba(80, 40, 150, 0.7);
+}
