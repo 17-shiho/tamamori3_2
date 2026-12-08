@@ -1,33 +1,52 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>言霊</title>
+    <title>言霊 音声入力</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <div class="container">
+
         <h1>言霊</h1>
 
-        <button id="startBtn">
-            🎤 マイク開始
-        </button>
+        <div class="button-area">
 
-        <button id="toggleBtn">
-    🔴 長期マイク開始
-</button>
+            <button id="startBtn">
+                🎤 1回認識
+            </button>
+
+            <button id="toggleBtn">
+                🔴 長期マイク開始
+            </button>
+
+        </div>
 
         <h2>認識結果</h2>
 
         <div id="result">
             ここに音声認識結果が表示されます
         </div>
+
+        <h2>接続状態</h2>
+
+        <div id="status">
+            接続待機中...
+        </div>
+
     </div>
 
+    <!-- Socket.IO -->
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    <!-- 音声認識 -->
     <script src="js/speech.js"></script>
 
 </body>
+
 </html>
