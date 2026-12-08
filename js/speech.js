@@ -1,3 +1,7 @@
+//js/speech.js
+
+const socket = io("http://localhost:3000");
+
 // =======================================
 // Web Speech API取得
 // ブラウザの音声認識機能を利用する
@@ -121,20 +125,21 @@ if (!SpeechRecognition) {
     // 音声認識成功時
     // 認識した文字を画面に表示
     // =======================================
-    recognition.onresult = (event) => {
+   recognition.onresult = (event) => {
 
-        // 最終認識時刻更新
-        lastRecognizedTime = Date.now();
+    lastRecognizedTime = Date.now();
 
-        // 認識結果取得
-        const text =
-            event.results[event.results.length - 1][0].transcript;
+    const text =
+        event.results[event.results.length - 1][0].transcript;
 
-        console.log("認識結果:", text);
+    console.log("認識結果:", text);
 
-        resultArea.innerText =
-            "認識結果 : " + text;
-    };
+    resultArea.innerText =
+        "認識結果 : " + text;
+
+    // Kotodamaへ送信
+    socket.emit("voiceCommand", text);
+};
 
     // =======================================
     // エラー発生時
@@ -218,4 +223,12 @@ if (!SpeechRecognition) {
 
     // 5秒ごとに監視する
     }, 5000);
+
+    socket.on("connect", () => {
+    console.log("接続成功");
+});
+
+socket.on("connect_error", (err) => {
+    console.log("接続失敗", err);
+});
 }

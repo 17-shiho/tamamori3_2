@@ -1,4 +1,4 @@
-
+//kotodama/script.js
 const socket = io();
 
 const sceneImage = document.getElementById("sceneImage");
