@@ -1,0 +1,29 @@
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #222;
+    color: white;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+#game {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#sceneImage {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+}
+
+#message {
+    font-size: 20px;
+    margin-top: 15px;
+}
