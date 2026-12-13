@@ -1,0 +1,291 @@
+/* =====================================
+   隕石ゲームオーバー画面
+   meteor-end.css
+===================================== */
+
+
+/* =====================================
+   ① 画面全体の設定
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    font-family: sans-serif;
+
+    background-color: #111;
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   ② ゲームオーバー画面
+===================================== */
+
+#gameOverScreen {
+
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   ③ 崩壊した街の背景
+===================================== */
+
+#destroyedCity {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* ★ 背景画像をここに指定 */
+    background-image:
+        url("../img/mati.png");
+
+    /* 画面全体に画像を表示 */
+    background-size: cover;
+
+    /* 画像の中心を表示 */
+    background-position: center;
+
+    /* 画像を繰り返さない */
+    background-repeat: no-repeat;
+
+    z-index: 1;
+}
+
+
+/* =====================================
+   ④ 背景を暗くする
+===================================== */
+
+#destroyedCity::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* 暗さの調整 */
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+
+/* =====================================
+   ⑤ ゲームオーバー表示領域
+===================================== */
+
+#gameOverContent {
+
+    position: relative;
+
+    z-index: 10;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    /* 画面表示時のアニメーション */
+    animation: gameOverFadeIn 2s ease-out;
+}
+
+
+/* =====================================
+   ⑥ GAME OVERタイトル
+===================================== */
+
+#gameOverTitle {
+
+    /* 文字サイズ */
+    font-size: 80px;
+
+    /* 文字色 */
+    color: #ff3333;
+
+    /* 文字の間隔 */
+    letter-spacing: 8px;
+
+    /* 文字の影 */
+    text-shadow:
+        0 0 10px #000,
+        0 0 20px #ff0000,
+        0 0 40px #990000;
+
+    margin-bottom: 30px;
+}
+
+
+/* =====================================
+   ⑦ 終了メッセージ
+===================================== */
+
+#gameOverMessage {
+
+    /* 文字サイズ */
+    font-size: 24px;
+
+    /* 文字色 */
+    color: white;
+
+    /* 文字の影 */
+    text-shadow:
+        2px 2px 5px black;
+
+    margin-bottom: 50px;
+}
+
+
+/* =====================================
+   ⑧ リトライボタン
+===================================== */
+
+#retryButton {
+
+    /* ボタンサイズ */
+    width: 220px;
+    padding: 18px 30px;
+
+    /* ボタンの色 */
+    background-color: #9b2525;
+
+    /* 文字 */
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+
+    text-decoration: none;
+    text-align: center;
+
+    /* 角を丸くする */
+    border-radius: 15px;
+
+    /* 枠線 */
+    border: 2px solid #ff5555;
+
+    /* 影 */
+    box-shadow:
+        0 0 15px rgba(255, 0, 0, 0.5);
+
+    /* アニメーション */
+    transition:
+        transform 0.3s,
+        background-color 0.3s,
+        box-shadow 0.3s;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   ⑨ ボタンにマウスを乗せた時
+===================================== */
+
+#retryButton:hover {
+
+    /* 少し拡大 */
+    transform: scale(1.1);
+
+    /* 色を明るくする */
+    background-color: #cc3333;
+
+    /* 光る演出 */
+    box-shadow:
+        0 0 25px rgba(255, 0, 0, 0.9);
+}
+
+
+/* =====================================
+   ⑩ ボタンを押した時
+===================================== */
+
+#retryButton:active {
+
+    transform: scale(0.95);
+}
+
+
+/* =====================================
+   ⑪ 画面表示アニメーション
+===================================== */
+
+@keyframes gameOverFadeIn {
+
+    0% {
+
+        opacity: 0;
+
+        transform: scale(1.2);
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================
+   ⑫ スマートフォン対応
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    #gameOverTitle {
+
+        font-size: 42px;
+
+        letter-spacing: 4px;
+    }
+
+    #gameOverMessage {
+
+        font-size: 18px;
+
+        margin-bottom: 35px;
+    }
+
+    #retryButton {
+
+        width: 180px;
+
+        font-size: 20px;
+
+        padding: 15px 25px;
+    }
+}

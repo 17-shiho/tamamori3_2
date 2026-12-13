@@ -1,0 +1,162 @@
+/* =====================================
+   津波演出
+===================================== */
+
+/* 津波本体 */
+.tsunami-wave {
+
+    position: absolute;
+
+    bottom: 0;
+
+    /* 画面幅と同じ大きさ */
+    width: 100%;
+
+    /* 波の色 */
+    background: linear-gradient(
+        to bottom,
+        #87eaff 0%,
+        #2196f3 25%,
+        #075b9b 65%,
+        #003b70 100%
+    );
+
+    /* 波の上部を不規則にする */
+    clip-path: polygon(
+        0% 12%,
+        10% 5%,
+        20% 12%,
+        30% 3%,
+        40% 10%,
+        50% 2%,
+        60% 12%,
+        70% 4%,
+        80% 10%,
+        90% 3%,
+        100% 12%,
+        100% 100%,
+        0% 100%
+    );
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+
+/* =====================================
+   左から右へ流れる
+===================================== */
+
+.tsunami-from-left {
+    animation-name: tsunamiMoveLeft;
+}
+
+@keyframes tsunamiMoveLeft {
+
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(110%);
+    }
+}
+
+
+/* =====================================
+   右から左へ流れる
+===================================== */
+
+.tsunami-from-right {
+    animation-name: tsunamiMoveRight;
+}
+
+@keyframes tsunamiMoveRight {
+
+    0% {
+        transform: translateX(110%);
+    }
+
+    100% {
+        transform: translateX(-110%);
+    }
+}
+
+
+/* =====================================
+   流される人物
+===================================== */
+
+.tsunami-person {
+
+    position: absolute;
+
+    bottom: 20%;
+
+    height: auto;
+
+    object-fit: contain;
+
+    z-index: 11;
+
+    pointer-events: none;
+
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+
+/* =====================================
+   人物：左から右
+===================================== */
+
+.person-from-left {
+    animation-name: personFlowLeft;
+}
+
+@keyframes personFlowLeft {
+
+    0% {
+        left: -15%;
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        left: 110%;
+        transform: rotate(180deg);
+    }
+}
+
+
+/* =====================================
+   人物：右から左
+===================================== */
+
+.person-from-right {
+    animation-name: personFlowRight;
+}
+
+@keyframes personFlowRight {
+
+    0% {
+        right: -15%;
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(-90deg);
+    }
+
+    100% {
+        right: 110%;
+        transform: rotate(-180deg);
+    }
+}
