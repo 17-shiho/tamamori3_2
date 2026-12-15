@@ -946,44 +946,43 @@ socket.on("command", (text) => {
     }
 
 
-    // ======================================
-    // 寝る
-    // ======================================
+   // ======================================
+// 寝る
+// ======================================
 
-    else if (command.includes("寝")) {
+else if (command.includes("寝")) {
 
-        if (currentScene === "room") {
+    if (currentScene === "room") {
 
-            // 70％の確率でペナルティ
-            if (Math.random() < 0.7) {
+        // 60％の確率でペナルティ
+        if (Math.random() < 0.6) {
 
-                reduceTime(120);
+            reduceTime(60);
 
-                if (!gameEnded) {
+            if (!gameEnded) {
 
-                    changeScene("game.jpeg");
+                changeScene("game.jpeg");
 
-                    message.textContent =
-                        "最後の試練発生！120秒のペナルティ！もう一度寝よう！";
-                }
-
-            } else {
-
-                // ゲームクリア
-                currentScene = "gameclear";
-
-                changeScene("gameclear.png");
-
-                endGame(true);
+                message.textContent =
+                    "最後の試練発生！60秒のペナルティ！もう一度寝よう！";
             }
 
         } else {
 
-            message.textContent =
-                "まずは自分の部屋に行こう！";
-        }
-    }
+            // ゲームクリア
+            currentScene = "gameclear";
 
+            changeScene("gameclear.png");
+
+            endGame(true);
+        }
+
+    } else {
+
+        message.textContent =
+            "まずは自分の部屋に行こう！";
+    }
+}
 
     // ======================================
     // 地震・津波・竜巻・隕石
