@@ -49,3 +49,43 @@ h1 {
 
     transition: 0.5s;
 }
+
+/* リトライボタン */
+/* =========================
+   リトライボタン
+========================= */
+
+#retryBtn {
+    /* 画面右下に固定 */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    /* ボタンの見た目 */
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+
+    /* 色 */
+    background-color: #6a4c93;
+    color: white;
+
+    /* 角を丸くする */
+    border: none;
+    border-radius: 12px;
+
+    /* マウスを乗せたとき */
+    cursor: pointer;
+
+    /* ゲーム演出より手前に表示 */
+    z-index: 9999;
+
+    /* アニメーション */
+    transition: 0.3s;
+}
+
+/* マウスを乗せたとき */
+#retryBtn:hover {
+    background-color: #9d75cb;
+    transform: scale(1.05);
+}
