@@ -12,16 +12,35 @@
     <h1>言霊</h1>
 
     <div id="game">
-        <div class="scene">
-    <img id="sceneImage" src="images/backgrounds/classroom.jpg">
-    <div id="darkOverlay"></div>
-</div>
+<<<<<<< Updated upstream
+=======
+        <img id="sceneImage" src="images/classroom.jpeg" alt="教室">
+>>>>>>> Stashed changes
 
-        <p id="message">教室から家に帰ろう。</p>
+    <div id="timer">残り時間：10:00</div>
+
+    <div class="scene">
+        <img id="sceneImage" src="images/backgrounds/classroom.jpg">
+        <div id="darkOverlay"></div>
+
+        <!-- 教師の画像 -->
+        <img id="teacherImage" src="images/objects/teacher.png">
+
+        <!-- 駅員の画像 -->
+        <img id="stationStaffImage" src="images/objects/station-staff.png"> 
     </div>
 
+<<<<<<< Updated upstream
+    <p id="message">教室から家に帰ろう。</p>
+</div>
+
+=======
+    <!-- Socket.IOを先に読み込む -->
+>>>>>>> Stashed changes
     <script src="/socket.io/socket.io.js"></script>
-    <script src="script.js"></script>
-    
+
+    <!-- ゲームの操作 -->
+    <script src="script2.js"></script>
+
 </body>
 </html>

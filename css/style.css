@@ -48,12 +48,10 @@ h1 {
     pointer-events: none;
 
     transition: 0.5s;
+
 }
 
 /* リトライボタン */
-/* =========================
-   リトライボタン
-========================= */
 
 #retryBtn {
     /* 画面右下に固定 */
@@ -88,4 +86,5 @@ h1 {
 #retryBtn:hover {
     background-color: #9d75cb;
     transform: scale(1.05);
+
 }
