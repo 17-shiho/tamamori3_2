@@ -7,11 +7,20 @@
     <title>言霊 音声入力</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dhizasuta-.css">
+    <!-- 津波演出 -->
+<link rel="stylesheet" href="css/tsunami.css">
+<!-- 竜巻演出 -->
+<link rel="stylesheet" href="css/tornado.css">
+    <link rel="stylesheet" href="kotodama/style.css">
 </head>
 
 <body>
 
-    <div class="container">
+
+
+    <div class="container" style="display: none;">
+
 
         <h1>言霊</h1>
 
@@ -39,14 +48,67 @@
             接続待機中...
         </div>
 
+
     </div>
 
-    <!-- Socket.IO -->
-    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+    <div id="game">
+        <div class="scene">
+            <div id="effectLayer"></div>
+    <img id="sceneImage" src="kotodama/images/backgrounds/classroom.jpg">
+    <div id="darkOverlay"></div>
+</div>
+
+        <p id="message">教室から家に帰ろう。</p>
+    </div>
+
+<!-- Socket.IO -->
+<script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
 
     <!-- 音声認識 -->
     <script src="js/speech.js"></script>
+    <script src="js/dhizasuta-.js"></script>
+    <!-- 津波演出 -->
+<script src="js/tsunami.js"></script>
+<!-- 竜巻演出 -->
+<script src="js/tornado.js"></script>
+<!-- 隕石演出 -->
+<script src="js/meteor.js"></script>
+
+    <script src="kotodama/script3.js"></script>
 
 </body>
+
+<!-- リトライボタン -->
+<button id="retryBtn" onclick="location.href='start.html'">
+    🔄 出戻
+</button>
+<!-- 長期マイクの自動起動・ページ移動時の停止 -->
+<script>
+window.addEventListener("load", () => {
+
+    // ページを開いたら長期マイクボタンを自動で押す
+    const toggleBtn = document.getElementById("toggleBtn");
+
+    if (toggleBtn) {
+        // 他のJavaScriptの初期化が終わってから実行
+        setTimeout(() => {
+            toggleBtn.click();
+        }, 500);
+    }
+
+});
+
+// ページから離れるときにマイクを停止する
+window.addEventListener("pagehide", () => {
+
+    // speech.jsで使用している音声認識を停止
+    if (typeof recognition !== "undefined") {
+        recognition.abort();
+    }
+
+});
+</script>
+
 
 </html>

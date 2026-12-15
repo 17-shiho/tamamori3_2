@@ -1,8 +1,11 @@
-//kotodama/script.js
+
+//kotodama/script2.js
+
 const socket = io();
 
 const sceneImage = document.getElementById("sceneImage");
 const message = document.getElementById("message");
+suganuma
 // 残り時間の設定（10分）
 const timer = document.getElementById("timer");
 let remainingTime = 10 * 60;
@@ -602,5 +605,7 @@ if (
 else {
     message.textContent = "「" + text + "」に対応する現象はありません。";
 }
+
+
 
 });
