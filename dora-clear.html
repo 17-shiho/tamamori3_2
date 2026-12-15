@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ゲームクリア！</title>
+
+    <!-- クリア画面専用CSS -->
+    <link rel="stylesheet" href="css/clear.css">
+</head>
+
+<body>
+
+    <!-- クリア画面全体 -->
+    <div class="clear-container">
+
+        <!-- クリアタイトル -->
+        <h1 class="clear-title">
+            GAME CLEAR!
+        </h1>
+
+        <!-- クリアメッセージ -->
+        <div class="clear-message">
+
+            <h2>おめでとう！</h2>
+
+            <p>
+                ドラえもんがどこでもドアを出してくれた！
+            </p>
+
+            <p>
+                無事に家に帰ることができた！
+            </p>
+
+        </div>
+
+        <!-- クリア画像 -->
+        <div class="clear-image">
+
+            <img
+                src="img/dora.png"
+                alt="ゲームクリア"
+                id="clearImage"
+            >
+
+        </div>
+
+        <!-- ボタン -->
+        <div class="clear-buttons">
+
+            <!-- 最初から遊ぶ -->
+            <button
+                id="retryButton"
+                onclick="location.href='start.html'"
+            >
+                もう一度遊ぶ
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
