@@ -17,6 +17,17 @@
 
 <body>
 
+    <!-- ==========================
+     ゲーム用BGM
+========================== -->
+
+<audio
+    id="gameBGM"
+    src="sound/Morning.mp3"
+    loop
+    preload="auto">
+</audio>
+
 
 
     <div class="container" style="display: none;">
@@ -51,12 +62,28 @@
 
     </div>
 
+         <!-- 残り時間 -->
+        <div id="timer">残り時間：10:00</div>
+
+        <!-- ゲーム画面 -->
+        <div class="scene">
+            <img id="sceneImage" src="kotodama/images/backgrounds/classroom.jpg" alt="教室">
+
+            <div id="darkOverlay"></div>
+
+            <!-- 教師の画像 -->
+            <img id="teacherImage" src="kotodama/images/objects/teacher.png">
+
+            <!-- 駅員の画像 -->
+            <img id="stationStaffImage" src="kotodama/images/objects/station-staff.png">
+        </div>
+<!-- 
     <div id="game">
         <div class="scene">
             <div id="effectLayer"></div>
     <img id="sceneImage" src="kotodama/images/backgrounds/classroom.jpg">
     <div id="darkOverlay"></div>
-</div>
+</div> -->
 
         <p id="message">教室から家に帰ろう。</p>
     </div>
@@ -80,6 +107,26 @@
     <script src="kotodama/script4.js"></script>
 
 </body>
+
+<script>
+    // BGMを取得
+    const gameBGM = document.getElementById("gameBGM");
+
+    // 音量設定（0〜1）
+    gameBGM.volume = 0.3;
+
+    // 最初のクリックでBGMを再生
+    document.addEventListener("click", function startBGM() {
+
+        gameBGM.play().catch(error => {
+            console.log("BGM再生エラー:", error);
+        });
+
+        // 再生開始処理は一度だけ
+        document.removeEventListener("click", startBGM);
+
+    });
+</script>
 
 <!-- リトライボタン -->
 <button id="retryBtn" onclick="location.href='start.html'">
