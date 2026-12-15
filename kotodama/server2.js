@@ -3,21 +3,43 @@ const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
 const readline = require("readline");
+const path = require("path");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+
+// Socket.IOの設定
+const io = new Server(server, {
+    cors: {
+        origin: [
+            "http://127.0.0.1:5500",
+            "http://localhost:5500"
+        ],
+        methods: ["GET", "POST"]
+    }
+});
 
 // ゲームに必要なファイルを読み込む
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "..")));
 
 // ゲーム画面との接続
 io.on("connection", (socket) => {
+
     console.log("ゲーム画面と接続しました！");
+
+    // 音声認識から受信
+    socket.on("voiceCommand", (text) => {
+
+        console.log("音声入力：" + text);
+
+        // ゲーム画面へ送信
+        io.emit("command", text);
+    });
 });
 
 // サーバー起動
 server.listen(3000, () => {
+
     console.log("ゲーム起動：http://localhost:3000");
     console.log("言葉を入力してください。");
 });
@@ -30,7 +52,9 @@ const rl = readline.createInterface({
 
 // 入力された言葉をゲーム画面に送信
 rl.on("line", (text) => {
+
     console.log("入力：" + text);
+
     io.emit("command", text.trim());
 });
 console.log("server.jsの最後まで実行されました！");
