@@ -30,7 +30,7 @@ const countdown = setInterval(() => {
     if (remainingTime <= 0) {
         clearInterval(countdown);
         timer.textContent = "残り時間：0:00";
-        message.textContent = "時間切れ！家に帰れなかった……";
+        message.textContent = "時間切れ！ゲームオーバー……";
     }
 
 }, 1000);
@@ -59,7 +59,7 @@ function applyTeacherPenalty() {
     // 時間切れならカウントダウンを停止
     if (remainingTime <= 0) {
         clearInterval(countdown);
-        message.textContent = "時間切れ！家に帰れなかった……";
+        message.textContent = "時間切れ！ゲームオーバー……";
     }
 }
 
@@ -119,7 +119,7 @@ function arriveAtTrain() {
         if (remainingTime <= 0) {
             clearInterval(countdown);
             message.textContent =
-                "電車で事故が発生！時間切れで家に帰れなかった……";
+                "電車で事故が発生！時間切れでゲームオーバー……";
         } else {
             message.textContent =
                 "電車で事故が発生！運転が再開するまで60秒ロス！";
@@ -459,7 +459,7 @@ if (
                 sceneImage.src = "images/backgrounds/school_gate.jpg";
                 teacherImage.style.display = "none";
 
-                message.textContent = "学校の外に出た！家に向かおう！";
+                message.textContent = "学校の外に出た！駅に向かおう！";
 
             } else {
                 message.textContent = "学校の外へは階段かエレベーターから移動できる。";
@@ -511,7 +511,7 @@ if (
                     if (remainingTime <= 0) {
                         clearInterval(countdown);
                         message.textContent =
-                            "時間切れ！家に帰れなかった……";
+                            "時間切れ！ゲームオーバー……";
                     }
 
                 } else {
@@ -596,7 +596,7 @@ if (
                     if (remainingTime <= 0) {
                         clearInterval(countdown);
                         message.textContent =
-                            "時間切れ！家に帰れなかった……";
+                            "時間切れ！ゲームオーバー……";
                     }
 
                 } else {
@@ -639,10 +639,10 @@ else if (command.includes("寝")) {
 
     if (currentScene === "room") {
 
-        // 70％の確率でペナルティ
-        if (Math.random() < 0.7) {
+        // 60％の確率でペナルティ
+        if (Math.random() < 0.6) {
 
-            remainingTime = Math.max(0, remainingTime - 120);
+            remainingTime = Math.max(0, remainingTime - 60);
 
             const minutes = Math.floor(remainingTime / 60);
             const seconds = remainingTime % 60;
@@ -654,10 +654,10 @@ else if (command.includes("寝")) {
 
             if (remainingTime <= 0) {
                 clearInterval(countdown);
-                message.textContent = "時間切れ！ゲーム失敗……";
+                message.textContent = "時間切れ！ゲームオーバー……";
             } else {
                 sceneImage.src = "images/backgrounds/game.jpeg";
-                message.textContent = "最後の試練発生！120秒のペナルティ！もう一度寝よう！";
+                message.textContent = "最後の試練発生！60秒のペナルティ！もう一度寝よう！";
             }
 
         } else {
