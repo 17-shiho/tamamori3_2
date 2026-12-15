@@ -33,3 +33,4 @@ rl.on("line", (text) => {
     console.log("入力：" + text);
     io.emit("command", text.trim());
 });
+console.log("server.jsの最後まで実行されました！");

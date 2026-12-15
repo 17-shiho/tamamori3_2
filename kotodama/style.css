@@ -47,3 +47,34 @@ h1 {
     background: rgba(0, 0, 0, 0.85);
     pointer-events: none;
 }
+
+/* 教師の画像 */
+#teacherImage {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    right: 10%;
+    height: 70%;
+    width: auto;
+    z-index: 2;
+}
+
+/* 駅員の画像 */
+#stationStaffImage {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    right: 10%;
+    height: 70%;
+    width: auto;
+    z-index: 2;
+}
+
+/* 残り時間 */
+#timer {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px;
+    text-align: center;
+}
+
