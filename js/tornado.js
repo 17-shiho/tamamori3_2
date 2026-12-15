@@ -195,6 +195,7 @@ socket.on("command", (text) => {
         command.includes("竜巻") ||
         command.includes("たつまき") ||
         command.includes("トルネード") ||
+        command.includes("風よ") ||
         command.includes("旋風")
     ) {
 
