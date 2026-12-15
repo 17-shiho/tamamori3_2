@@ -5,7 +5,7 @@ const socket = io();
 
 const sceneImage = document.getElementById("sceneImage");
 const message = document.getElementById("message");
-suganuma
+//suganuma
 // 残り時間の設定（10分）
 const timer = document.getElementById("timer");
 let remainingTime = 10 * 60;
@@ -128,7 +128,7 @@ function arriveAtTrain() {
     } else {
 
         message.textContent =
-            "電車が到着した！事故もなく順調に進んでいる！";
+            "電車に乗った！「電車を降りる」で電車から降りよう！";
 
     }
 }
@@ -282,7 +282,9 @@ socket.on("command", (text) => {
         command.includes("校門") ||
         command.includes("駅") ||
         command.includes("電車") ||
-        command.includes("家")
+        command.includes("家") ||
+        command.includes("部屋") ||
+        command.includes("寝")
     ) {
 
         // 駅員を呼ぶ
@@ -532,18 +534,36 @@ if (
 
         }
 
+        // 電車を降りる
+    else if (
+        command.includes("電車") &&
+        command.includes("降")
+    ) {
+
+        if (currentScene === "train") {
+
+            currentScene = "station";
+            sceneImage.src = "images/backgrounds/station.jpeg";
+
+            message.textContent = "電車を降りた！家に向かおう！";
+
+        } else {
+            message.textContent = "電車に乗っていないのに降りることはできない。";
+        }
+
+    }
+
         // 家に向かう
         else if (command.includes("家")) {
 
             // 事故が起きた後、もう一度家に向かう
-            if (currentScene === "station" && accidentOnWay) {
+            if (currentScene === "road" && accidentOnWay) {
 
                 currentScene = "house";
-                sceneImage.src = "images/backgrounds/house.jpg";
+                sceneImage.src = "images/backgrounds/house.png";
 
-                message.textContent = "事故が起きた後、無事に家に到着した！";
+                message.textContent = "事故の後、無事に家に到着した！";
 
-                startTrainWait();
 
             }
 
@@ -583,22 +603,80 @@ if (
 
                     // 事故らなかった場合は家に到着
                     currentScene = "house";
-                    sceneImage.src = "images/backgrounds/house.jpeg";
+                    sceneImage.src = "images/backgrounds/house.png";
 
                     message.textContent = "無事に家に到着した！";
 
-                    startTrainWait();
 
                 }
 
             } else {
 
-                message.textContent = "家へは電車から向かおう。";
+                message.textContent = "まずは電車に乗ってから家に向かおう！";
 
             }
                 
 
     }
+     // 部屋に行く
+else if (command.includes("部屋")) {
+
+    if (currentScene === "house") {
+
+        currentScene = "room";
+        sceneImage.src = "images/backgrounds/room.png";
+
+        message.textContent = "自分の部屋に着いた！あとは寝るだけ！";
+
+    } else {
+        message.textContent = "まずは家に帰ろう！";
+    }
+
+}
+
+// 寝る
+else if (command.includes("寝")) {
+
+    if (currentScene === "room") {
+
+        // 70％の確率でペナルティ
+        if (Math.random() < 0.7) {
+
+            remainingTime = Math.max(0, remainingTime - 120);
+
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+
+            timer.textContent =
+                "残り時間：" +
+                minutes + ":" +
+                String(seconds).padStart(2, "0");
+
+            if (remainingTime <= 0) {
+                clearInterval(countdown);
+                message.textContent = "時間切れ！ゲーム失敗……";
+            } else {
+                sceneImage.src = "images/backgrounds/game.jpeg";
+                message.textContent = "最後の試練発生！120秒のペナルティ！もう一度寝よう！";
+            }
+
+        } else {
+
+            // ゲームクリア
+            currentScene = "gameclear";
+            sceneImage.src = "images/backgrounds/gameclear.png";
+
+            clearInterval(countdown);
+            message.textContent = "おめでとう！無事に家に帰って眠れた！ゲームクリア！";
+
+        }
+
+    } else {
+        message.textContent = "まずは自分の部屋に行こう！";
+    }
+}
+
+}
 
 
 
