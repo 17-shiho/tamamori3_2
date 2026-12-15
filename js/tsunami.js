@@ -175,6 +175,7 @@ socket.on("command", (text) => {
     if (
         command.includes("津波") ||
         command.includes("大波") ||
+        command.includes("波よ") ||
         command.includes("波が来て")
     ) {
 
