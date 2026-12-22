@@ -5,7 +5,6 @@ GitHub上で立ち上げる必要がある(html)
     kotodama
       のファイルに移動
        node server4.js
-;2D;2D
 を実行
 
 tamamori3_2
